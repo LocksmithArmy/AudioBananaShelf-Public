@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/app-icon.png" width="144" alt="Audio Banana Shelf application icon">
+  <img src="assets/banner.jpg" width="1280" alt="Audio Banana Shelf — Audiobookshelf client for BananaOS. Stream, download, and listen offline.">
 </p>
 
 <h1 align="center">Audio Banana Shelf</h1>
@@ -8,6 +8,7 @@
 <p align="center">An audiobook player for BananaOS and the Anbernic RG DS Plus.</p>
 
 <p align="center">
+  <a href="https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest">Download</a> ·
   <a href="#installation">Install</a> ·
   <a href="#first-launch">Get started</a> ·
   <a href="#sd-card-folder-structure">SD cards</a> ·
@@ -19,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0--in%20preparation-F0B429?style=flat-square&amp;labelColor=17161C" alt="Version 1.0 in preparation">
+  <a href="https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest"><img src="https://img.shields.io/badge/version-1.0.0-F0B429?style=flat-square&amp;labelColor=17161C" alt="Version 1.0.0"></a>
   <img src="https://img.shields.io/badge/handheld-RG_DS_Plus-234346?style=flat-square&amp;labelColor=17161C" alt="RG DS Plus">
   <img src="https://img.shields.io/badge/BananaOS-0.8.1-F1EDE2?style=flat-square&amp;labelColor=17161C" alt="BananaOS 0.8.1 target">
 </p>
@@ -29,7 +30,7 @@ Audio Banana Shelf brings [Audiobookshelf](https://www.audiobookshelf.org/) to t
 The upper screen shows artwork, book information and listening progress. The touch screen handles browsing and playback. You can use the physical controls, the touch screen, or a combination of both.
 
 > [!NOTE]
-> The **1.0 public release is in preparation**. Compiled downloads will be available from the Releases tab of this repository after qualification. The Store listing is not yet confirmed. The primary target is the RG DS Plus running [BananaOS](https://github.com/Bananalinux/BananaLinux) 0.8.1, with Audiobookshelf 2.38.0 used during development. The original RG DS and other firmware/server combinations are not yet qualified. See [Status and known limitations](#status-and-known-limitations).
+> **Version 1.0 is released!** Download the compiled ARM64 installer from [GitHub Releases](https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest), or install through the BananaOS App Store if the app is listed for your device. The primary target is the RG DS Plus running [BananaOS](https://github.com/Bananalinux/BananaLinux) 0.8.1, with Audiobookshelf 2.38.0 used during development. The original RG DS and other firmware/server combinations are not yet qualified. See [Status and known limitations](#status-and-known-limitations).
 
 ## What it can do
 
@@ -76,7 +77,7 @@ The Store handles the application files and menu entry automatically. You do not
 
 ### Option 2: Install manually (Ports)
 
-1. Once published, obtain the compiled `AudioBananaShelf-<version>-aarch64.zip` installer from this public repository’s **Releases** tab. You do not need to compile the app or install Docker on your PC.
+1. Download the compiled `AudioBananaShelf-<version>-aarch64.zip` installer from [GitHub Releases](https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest). You do not need to compile the app or install Docker on your PC.
 2. Shut down the handheld and insert SD card 1 into your computer. Open the `BANANA` partition (the one containing `roms`, `bios`, `saves`, etc.).
 3. Open `roms/ports/`. Create `ports` inside `roms` if it does not exist.
 4. Extract the **installer ZIP** directly into that folder. The launcher `Audio Banana Shelf.sh` and the application directory `AudioBananaShelf` must be side by side. Do not put them inside an extra version-named folder.
@@ -472,11 +473,11 @@ If **Continue playing with lid closed** is enabled, the app temporarily manages 
 
 The Ports launcher retains an error log at `roms/ports/Audio Banana Shelf.log` after a failed run or certain runtime warnings. A normal run may produce no new log; an older log can still be present. Check its date before reporting it.
 
-When opening an issue, include the installation method (Store or Ports), app version, BananaOS version, handheld model, Audiobookshelf version (if applicable), steps to reproduce, screenshots and the relevant error message or log. Remove passwords, API keys, authentication tokens and private server addresses. Never share the contents of the app's saved-login or state directories publicly.
+When [opening an issue](https://github.com/LocksmithArmy/AudioBananaShelf-Public/issues), include the installation method (Store or Ports), app version, BananaOS version, handheld model, Audiobookshelf version (if applicable), steps to reproduce, screenshots and the relevant error message or log. Remove passwords, API keys, authentication tokens and private server addresses. Never share the contents of the app's saved-login or state directories publicly.
 
 ## Status and known limitations
 
-- The RG DS Plus has been used for real playback, progress synchronization and UI testing. The 1.0 public release is being prepared and is not yet available. Store packaging and installation require a published catalogue entry and have not been verified by this README update.
+- The RG DS Plus has been used for real playback, progress synchronization and UI testing. Version 1.0 is available through GitHub Releases. Store installation requires a published catalogue entry for your device.
 - Standalone local files do not show embedded cover art yet; the local library workflow is simpler than the full server browser.
 - Series, playlists and collections are server browsing features. Creating/editing playlists and collections is not supported in the app.
 - The full server library cannot be browsed offline. Server bookmarks and related-book links require connectivity.
@@ -496,19 +497,21 @@ Audio Banana Shelf is a separate client for BananaOS and Audiobookshelf. It is m
 
 ## Application and third-party licensing
 
-This is the public documentation and support repository, not the application source repository. The application’s own code is not offered under an open-source license here. Third-party components remain subject to their respective licenses; required corresponding sources and notices for a released binary will accompany that release.
+This is the public documentation and support repository, not the application source repository. The application’s own code is not offered under an open-source license here. Third-party components remain subject to their respective licenses. See the release materials for component notices and any applicable corresponding-source information.
 
 ## Changelog
 
 The latest changes are listed here for returning users.
 
-### 1.0 — Release preparation
+### 1.0.0 — First public release
 
-- Retains the approved 0.9.6 interface, Dark/Yellow defaults, appearance options and volume overlay.
+- First public release of Audio Banana Shelf for BananaOS, with server-connected and standalone local listening.
+- Includes the dual-screen player, library browsing, downloads, offline progress synchronization, playlists and collections.
+- Retains the Dark / Yellow defaults, customizable appearance and volume overlay.
 - Uses one release version for both build artifacts and Audiobookshelf client identification.
-- Adds runtime component inventory, hashes, package source identities and license notices to the private installer.
+- Adds runtime component inventory and package verification to the release build.
 - Adds separate Store and manual installation, update and uninstall guidance.
-- Public downloads and Store availability are pending.
+- Compiled installers are available through the public GitHub Releases page.
 
 ### 0.9.6 — Appearance and volume
 
@@ -526,7 +529,7 @@ The latest changes are listed here for returning users.
 - Automatic downloads now include books that already have listening progress when played or resumed.
 - Duplicate downloads are avoided; partial transfers remain resumable.
 - Removed the redundant Back to Home entry from Settings.
-- Added download failure diagnostics. Real SD card validation is in progress.
+- Added download failure diagnostics.
 
 ### 0.9.3 — Player refinement
 

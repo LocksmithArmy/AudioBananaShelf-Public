@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest"><img src="https://img.shields.io/badge/version-1.0.1-F0B429?style=flat-square&amp;labelColor=17161C" alt="Version 1.0.3"></a>
+  <a href="https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest"><img src="https://img.shields.io/badge/version-1.0.3-F0B429?style=flat-square&amp;labelColor=17161C" alt="Version 1.0.3"></a>
   <img src="https://img.shields.io/badge/handheld-RG_DS_Plus-234346?style=flat-square&amp;labelColor=17161C" alt="RG DS Plus">
   <img src="https://img.shields.io/badge/BananaOS-0.8.1-F1EDE2?style=flat-square&amp;labelColor=17161C" alt="BananaOS 0.8.1 target">
 </p>

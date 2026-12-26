@@ -30,7 +30,7 @@ Audio Banana Shelf brings [Audiobookshelf](https://www.audiobookshelf.org/) to t
 The upper screen shows artwork, book information and listening progress. The touch screen handles browsing and playback. You can use the physical controls, the touch screen, or a combination of both.
 
 > [!NOTE]
-> **Version 1.0.1 is released!** Download the compiled ARM64 installer from [GitHub Releases](https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest), or install through the BananaOS App Store if the app is listed for your device. The primary target is the RG DS Plus running [BananaOS](https://github.com/Bananalinux/BananaLinux) 0.8.1, with Audiobookshelf 2.38.0 used during development. The original RG DS and other firmware/server combinations are not yet qualified. See [Status and known limitations](#status-and-known-limitations).
+> **Version 1.0.3 — faster streaming and browsing.** Download the compiled ARM64 installer from [GitHub Releases](https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest), or install through the BananaOS App Store if the app is listed for your device. The primary target is the RG DS Plus running [BananaOS](https://github.com/Bananalinux/BananaLinux) 0.8.1, with Audiobookshelf 2.38.0 used during development. The original RG DS and other firmware/server combinations are not yet qualified. See [Status and known limitations](#status-and-known-limitations).
 
 ## What it can do
 
@@ -42,7 +42,7 @@ The upper screen shows artwork, book information and listening progress. The tou
 | Stream or download books for offline listening | Save playback position and bookmarks on the device |
 | Synchronize listening progress with other ABS clients | Resume unfinished local books |
 
-Both modes have chapter navigation, variable playback speed, configurable skip intervals, a sleep timer and the option to keep listening with the lid closed. Podcast browsing and playback are also implemented for server libraries, although audiobook support is the main focus.
+Both modes have chapter navigation, variable playback speed, configurable skip intervals, a sleep timer, embedded or server-supplied cover artwork and the option to keep listening with the lid closed. Recent performance improvements reduce playback startup buffering, speed up repeated library browsing and reduce unnecessary screen redraws. Podcast browsing and playback are also implemented for server libraries, although audiobook support is the main focus.
 
 ## Installation
 
@@ -380,6 +380,8 @@ Downloads allow you to take server books on a trip or listen without Wi-Fi. They
 
 The app avoids downloading a second copy of an already complete book. If a transfer is running, additional books can wait in the queue. Partial transfers can be resumed. Automatic downloading applies to audiobooks, not podcasts.
 
+While streaming, the app limits background downloads to 256 KiB/s to reduce competition for bandwidth. Transfers return to their normal, unrestricted rate when playback is paused, stopped or uses a local copy. When the currently streaming audiobook finishes downloading, the player automatically switches to the SD card copy at the current listening position, retaining chapter navigation, speed and listening progress. A brief pause may be audible during the switch; if the local copy cannot be opened, the player falls back to streaming. A paused player does not automatically resume.
+
 ### Download manually or queue several books
 
 Open a book's details and select **Download** to save it without starting playback. Once a transfer exists, the button becomes **Manage download**. Open it to pause or resume an incomplete download, or delete the local copy. A queued item without local files can be canceled directly.
@@ -472,6 +474,8 @@ If **Continue playing with lid closed** is enabled, the app temporarily manages 
 | Each track appears as a separate book | Add an empty `.abs-book` marker to the folder containing the tracks of that one book, then rescan. |
 | Progress isn't matching the server | Reconnect with the same server URL/account, allow sync to complete, check the handheld clock, and refresh the other client. |
 | No sound through Bluetooth | Pair and select your output in BananaOS; return to the app and resume playback manually. |
+| Streaming starts slowly or buffers | Check Wi-Fi and server responsiveness. Starting a download can provide a local copy for subsequent listening; the app prioritizes streaming over background downloads. Wait for the download to finish before going offline. |
+| Recently added books or changed metadata are not visible | Open Library → Refresh libraries. Ordinary unfiltered library pages may be cached for up to two minutes; Continue Listening and progress-based filters still use live server data. |
 
 ### Reporting a problem
 
@@ -481,12 +485,14 @@ When [opening an issue](https://github.com/LocksmithArmy/AudioBananaShelf-Public
 
 ## Status and known limitations
 
-- The RG DS Plus has been used for real playback, progress synchronization and UI testing. Version 1.0.1 is available through GitHub Releases. Store installation requires a published catalogue entry for your device.
+- The RG DS Plus has been used for real playback, progress synchronization and UI testing. Compiled releases are distributed through GitHub Releases. Store installation requires a published catalogue entry for your device.
 - Standalone local books display embedded JPEG/PNG artwork up to 4 MiB when exposed by the audio container. The local library workflow is simpler than the full server browser.
 - Series, playlists and collections are server browsing features. Creating/editing playlists and collections is not supported in the app.
 - The full server library cannot be browsed offline. Server bookmarks and related-book links require connectivity.
 - Download names are not yet optimized for manual PC management, and the in-memory download queue does not persist across restarts. Partial files can remain resumable.
-- Network operations may temporarily hold navigation. Streaming uses authenticated seekable HTTP range requests; there is no transcoding fallback.
+- Network operations may temporarily hold navigation. Streaming uses authenticated seekable HTTP range requests; there is no transcoding fallback. Actual buffering time depends on the network, server and audio file.
+- Unfiltered library pages are cached for up to two minutes. Use **Library → Refresh libraries** to fetch recent changes immediately. Continue Listening, progress-based filters and book progress remain live when connected.
+- Text caching and reduced idle redraws lower unnecessary rendering work. Actual battery savings have not been measured.
 - Other handheld models, podcast edge cases, suspend/audio-route behavior across firmware versions and storage recovery still need additional real-device testing.
 
 ## Built on community work
@@ -506,6 +512,20 @@ This is the public documentation and support repository, not the application sou
 ## Changelog
 
 The latest changes are listed here for returning users.
+
+### 1.0.3 — Performance and playback efficiency
+
+- Prioritizes streaming audio by limiting background download bandwidth while listening; normal transfer speeds return when playback pauses or uses local audio.
+- Automatically switches a streaming audiobook to its completed SD card download, retaining listening position and playback settings.
+- Caches recently browsed, unfiltered library pages for faster repeat navigation, without caching live listening progress.
+- Reuses rendered text and skips unnecessary redraws on unchanged screens to reduce processing work.
+- Keeps the existing layout, controls, themes and settings unchanged.
+
+### 1.0.2 — Faster streaming and seeking
+
+- Reduces the initial and post-seek HTTP audio range from 512 KiB to 64 KiB, while retaining larger sequential reads.
+- Retains four recently accessed audio blocks rather than one, reducing repeat network requests when skipping backward or forward.
+- Improves responsiveness without changing the audio quality or requiring new settings.
 
 ### 1.0.1 — Local cover art
 

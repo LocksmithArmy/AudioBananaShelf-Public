@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest"><img src="https://img.shields.io/badge/version-1.0.0-F0B429?style=flat-square&amp;labelColor=17161C" alt="Version 1.0.0"></a>
+  <a href="https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest"><img src="https://img.shields.io/badge/version-1.0.1-F0B429?style=flat-square&amp;labelColor=17161C" alt="Version 1.0.1"></a>
   <img src="https://img.shields.io/badge/handheld-RG_DS_Plus-234346?style=flat-square&amp;labelColor=17161C" alt="RG DS Plus">
   <img src="https://img.shields.io/badge/BananaOS-0.8.1-F1EDE2?style=flat-square&amp;labelColor=17161C" alt="BananaOS 0.8.1 target">
 </p>
@@ -30,7 +30,7 @@ Audio Banana Shelf brings [Audiobookshelf](https://www.audiobookshelf.org/) to t
 The upper screen shows artwork, book information and listening progress. The touch screen handles browsing and playback. You can use the physical controls, the touch screen, or a combination of both.
 
 > [!NOTE]
-> **Version 1.0 is released!** Download the compiled ARM64 installer from [GitHub Releases](https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest), or install through the BananaOS App Store if the app is listed for your device. The primary target is the RG DS Plus running [BananaOS](https://github.com/Bananalinux/BananaLinux) 0.8.1, with Audiobookshelf 2.38.0 used during development. The original RG DS and other firmware/server combinations are not yet qualified. See [Status and known limitations](#status-and-known-limitations).
+> **Version 1.0.1 is released!** Download the compiled ARM64 installer from [GitHub Releases](https://github.com/LocksmithArmy/AudioBananaShelf-Public/releases/latest), or install through the BananaOS App Store if the app is listed for your device. The primary target is the RG DS Plus running [BananaOS](https://github.com/Bananalinux/BananaLinux) 0.8.1, with Audiobookshelf 2.38.0 used during development. The original RG DS and other firmware/server combinations are not yet qualified. See [Status and known limitations](#status-and-known-limitations).
 
 ## What it can do
 
@@ -242,6 +242,10 @@ New-Item -ItemType File -Name '.abs-book'
 This creates the empty marker with the correct name. It is not a text document named `.abs-book.txt`. Only the audio files directly inside that marked folder are combined; tracks are played in natural filename order (`Part 2` before `Part 10`). Do not place a marker in a series folder containing multiple separate books.
 
 Without a marker, every audio file is a separate audiobook. An M4B with embedded chapters does not need a marker.
+
+### Local cover art
+
+Embedded JPEG and PNG covers are read automatically in the background and cached for later use. No server connection is needed. Artwork is shown in the local library, book details and player. For grouped audiobooks, tracks are checked in playback order within a bounded scan. Files without supported artwork, or covers larger than 4 MiB, use a placeholder. Refresh the local folder after changing embedded artwork. Original audiobook files are never modified.
 
 ### Managing the local library
 
@@ -461,7 +465,7 @@ If **Continue playing with lid closed** is enabled, the app temporarily manages 
 | Cannot connect to server | Check Wi-Fi, URL, port, authentication method and server availability. Use HTTPS if possible. |
 | Login fails after previously working | Try reconnecting or Forget saved login and sign in again. Offline downloads remain a separate option. |
 | No books in Continue Listening | Choose Browse all books, refresh the shelf, or check that the correct library is selected. |
-| Artwork is missing | Check connectivity and whether the server has cover art for the item. Local embedded cover art is not yet supported. |
+| Artwork is missing | For server books, check connectivity and server artwork. For local books, make sure there is an embedded JPEG or PNG no larger than 4 MiB and refresh after changing tags. |
 | Automatic download does not appear | Confirm the option is on, play/resume a server audiobook and open Library → Downloads. Check free space, the configured path and SD2 mounting. |
 | Downloaded book cannot play offline | Ensure the entire download completed and the original card is mounted. Use the matching offline account profile. |
 | Local files not showing | Check the folder path, audio extensions and whether the intended card is mounted. Select Rescan folder. |
@@ -477,8 +481,8 @@ When [opening an issue](https://github.com/LocksmithArmy/AudioBananaShelf-Public
 
 ## Status and known limitations
 
-- The RG DS Plus has been used for real playback, progress synchronization and UI testing. Version 1.0 is available through GitHub Releases. Store installation requires a published catalogue entry for your device.
-- Standalone local files do not show embedded cover art yet; the local library workflow is simpler than the full server browser.
+- The RG DS Plus has been used for real playback, progress synchronization and UI testing. Version 1.0.1 is available through GitHub Releases. Store installation requires a published catalogue entry for your device.
+- Standalone local books display embedded JPEG/PNG artwork up to 4 MiB when exposed by the audio container. The local library workflow is simpler than the full server browser.
 - Series, playlists and collections are server browsing features. Creating/editing playlists and collections is not supported in the app.
 - The full server library cannot be browsed offline. Server bookmarks and related-book links require connectivity.
 - Download names are not yet optimized for manual PC management, and the in-memory download queue does not persist across restarts. Partial files can remain resumable.
@@ -502,6 +506,11 @@ This is the public documentation and support repository, not the application sou
 ## Changelog
 
 The latest changes are listed here for returning users.
+
+### 1.0.1 — Local cover art
+
+- Standalone audiobooks display embedded cover artwork without a server.
+- Background extraction and caching keep the local library responsive.
 
 ### 1.0.0 — First public release
 
